@@ -3,7 +3,7 @@ package saucedemo.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class LoginPage {
+public class LogInPage {
     private WebDriver driver;
 
     private By usernameField = By.id("user-name");
@@ -11,7 +11,7 @@ public class LoginPage {
     private By loginButton = By.id("login-button");
     private By errorMessage = By.cssSelector("h3[data-test='error']");
 
-    public LoginPage(WebDriver driver) {
+    public LogInPage(WebDriver driver) {
         this.driver = driver;
     }
 
