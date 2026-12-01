@@ -54,8 +54,6 @@ public class BaseTest {
         }
     }
 
-    // --- Reusable Selenium Helper Methods ---
-
     protected void click(By locator) {
         wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
