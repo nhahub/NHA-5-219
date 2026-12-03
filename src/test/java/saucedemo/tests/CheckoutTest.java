@@ -6,7 +6,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import saucedemo.pages.CheckoutPage;
 
-public class CheckoutTest extends BaseTest {
+public class CheckoutTest extends BaseTest{
 
     private CheckoutPage checkoutPage;
 
