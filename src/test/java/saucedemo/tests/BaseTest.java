@@ -11,6 +11,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import saucedemo.pages.LogInPage;
+import saucedemo.pages.InventoryPage;
+import saucedemo.pages.Menu;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -21,6 +23,10 @@ public class BaseTest {
     protected WebDriver driver;
     protected WebDriverWait wait;
     protected LogInPage loginPage;
+
+
+    protected Menu menuPage;
+    protected InventoryPage inventoryPage;
 
     @BeforeMethod
     public void setUp() {
@@ -39,6 +45,8 @@ public class BaseTest {
 
         driver.get("https://www.saucedemo.com/");
         loginPage = new LogInPage(driver);
+        menuPage = new Menu(driver);
+        inventoryPage = new InventoryPage(driver);
     }
 
     protected void loginAsStandardUser() {
@@ -51,6 +59,16 @@ public class BaseTest {
         Thread.sleep(1500);
         if (driver != null) {
             driver.quit();
+        }
+    }
+    protected void switchToNewTab() {
+        String originalWindow = driver.getWindowHandle();
+        wait.until(ExpectedConditions.numberOfWindowsToBe(2));
+        for (String windowHandle : driver.getWindowHandles()) {
+            if (!originalWindow.equals(windowHandle)) {
+                driver.switchTo().window(windowHandle);
+                break;
+            }
         }
     }
 

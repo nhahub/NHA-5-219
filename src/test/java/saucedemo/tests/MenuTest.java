@@ -4,16 +4,13 @@ import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import saucedemo.pages.Menu;
 
 public class MenuTest extends BaseTest {
 
-    private Menu menuPage;
 
     @BeforeMethod
     public void setUpMenuPage() {
         loginAsStandardUser();
-        menuPage = new Menu(driver);
     }
 
     @Test(priority = 1)
