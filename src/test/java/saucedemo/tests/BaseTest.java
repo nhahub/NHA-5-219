@@ -13,6 +13,8 @@ import org.testng.annotations.BeforeMethod;
 import saucedemo.pages.LogInPage;
 import saucedemo.pages.InventoryPage;
 import saucedemo.pages.Menu;
+import saucedemo.pages.CheckoutPage;
+
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -23,6 +25,7 @@ public class BaseTest {
     protected WebDriver driver;
     protected WebDriverWait wait;
     protected LogInPage loginPage;
+    protected CheckoutPage checkoutPage;
 
 
     protected Menu menuPage;
@@ -47,6 +50,8 @@ public class BaseTest {
         loginPage = new LogInPage(driver);
         menuPage = new Menu(driver);
         inventoryPage = new InventoryPage(driver);
+        checkoutPage = new CheckoutPage(driver);
+
     }
 
     protected void loginAsStandardUser() {

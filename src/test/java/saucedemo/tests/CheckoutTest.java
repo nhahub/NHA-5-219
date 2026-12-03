@@ -4,11 +4,9 @@ import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import saucedemo.pages.CheckoutPage;
 
 public class CheckoutTest extends BaseTest{
 
-    private CheckoutPage checkoutPage;
 
     private void pause(long millis) {
         try {
@@ -21,7 +19,6 @@ public class CheckoutTest extends BaseTest{
     @BeforeMethod
     public void setUpCheckoutFlow() {
         loginAsStandardUser();
-        checkoutPage = new CheckoutPage(driver);
         pause(800);
 
         // 1. إضافة المنتج إلى السلة
