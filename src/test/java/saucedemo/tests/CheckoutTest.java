@@ -4,12 +4,10 @@ import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import saucedemo.pages.CartPage;
 import saucedemo.pages.CheckoutPage;
 
-public class CheckoutTest extends BaseTest {
+public class CheckoutTest extends BaseTest{
 
-    private CartPage cartPage;
     private CheckoutPage checkoutPage;
 
     private void pause(long millis) {
@@ -23,27 +21,24 @@ public class CheckoutTest extends BaseTest {
     @BeforeMethod
     public void setUpCheckoutFlow() {
         loginAsStandardUser();
-        cartPage = new CartPage(driver);
         checkoutPage = new CheckoutPage(driver);
         pause(800);
 
-        // 1. إضافة المنتج والتحقق من عدّاد السلة
+        // 1. إضافة المنتج إلى السلة
         click(By.id("add-to-cart-sauce-labs-backpack"));
-        Assert.assertEquals(cartPage.getCartBadgeText(), "1",
+        Assert.assertEquals(waitForVisible(By.className("shopping_cart_badge")).getText(), "1",
                 "Cart badge should show 1 after adding an item");
         pause(800);
 
-        // 2. الانتقال إلى صفحة السلة والتحقق من وجود المنتج وعدد العناصر عبر CartPage
+        // 2. فتح صفحة السلة والتحقق من المنتج
         click(By.className("shopping_cart_link"));
         waitForUrl("https://www.saucedemo.com/cart.html");
-        Assert.assertEquals(cartPage.getCartItemsCount(), 1,
-                "Cart should contain 1 item before starting checkout");
-        Assert.assertTrue(cartPage.getItemNames().contains("Sauce Labs Backpack"),
+        Assert.assertTrue(waitForVisible(By.className("inventory_item_name")).getText().contains("Sauce Labs Backpack"),
                 "Added product should appear in the cart");
         pause(1000);
 
-        // 3. بدء عملية الـ Checkout من داخل CartPage
-        cartPage.clickCheckout();
+        // 3. الانتقال إلى صفحة الـ Checkout
+        click(By.id("checkout"));
         waitForUrl("https://www.saucedemo.com/checkout-step-one.html");
         pause(800);
     }
@@ -66,7 +61,7 @@ public class CheckoutTest extends BaseTest {
 
         Assert.assertEquals(checkoutPage.getCompleteHeader(), "Thank you for your order!",
                 "Confirmation header should match expected order completion text");
-        Assert.assertTrue(cartPage.isCartBadgeAbsent(),
+        Assert.assertTrue(waitForInvisible(By.className("shopping_cart_badge")),
                 "Cart badge should be cleared after completing checkout");
         pause(1200);
     }

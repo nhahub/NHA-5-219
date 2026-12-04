@@ -11,7 +11,7 @@ public class Menu {
     private WebDriver driver;
     private WebDriverWait wait;
 
-    // Locators
+
     private By openMenuButton = By.id("react-burger-menu-btn");
     private By closeMenuButton = By.id("react-burger-cross-btn");
     private By menuContainer = By.className("bm-menu-wrap");
@@ -20,13 +20,13 @@ public class Menu {
     private By logoutLink = By.id("logout_sidebar_link");
     private By resetAppStateLink = By.id("reset_sidebar_link");
 
-    // Constructor
+
     public Menu(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    // Actions
+
     public void openMenu() {
         wait.until(ExpectedConditions.elementToBeClickable(openMenuButton)).click();
         wait.until(ExpectedConditions.visibilityOfElementLocated(menuContainer));
@@ -52,7 +52,7 @@ public class Menu {
         wait.until(ExpectedConditions.elementToBeClickable(resetAppStateLink)).click();
     }
 
-    // Verification helpers
+
     public boolean isMenuDisplayed() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(menuContainer)).isDisplayed();
     }
