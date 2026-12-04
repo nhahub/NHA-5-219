@@ -10,7 +10,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class CartPage {
+public class CartPage{
     private WebDriver driver;
     private WebDriverWait wait;
 

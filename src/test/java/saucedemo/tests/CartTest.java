@@ -6,7 +6,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import saucedemo.pages.CartPage;
 
-public class CartTest extends BaseTest {
+public class CartTest extends BaseTest{
 
     private CartPage cartPage;
 

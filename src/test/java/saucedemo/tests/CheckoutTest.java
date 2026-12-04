@@ -19,7 +19,7 @@ public class CheckoutTest extends BaseTest{
     }
 
     @BeforeMethod
-    public void setUpCheckoutFlow() {
+    public void setUpCheckoutFlow(){
         loginAsStandardUser();
         checkoutPage = new CheckoutPage(driver);
         pause(800);
