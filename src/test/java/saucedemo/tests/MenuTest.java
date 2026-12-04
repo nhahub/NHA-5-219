@@ -69,4 +69,27 @@ public class MenuTest extends BaseTest {
         boolean isBadgeGone = waitForInvisible(By.className("shopping_cart_badge"));
         Assert.assertTrue(isBadgeGone, "Cart badge should disappear after Reset App State");
     }
-}
+
+@Test(priority = 7)
+    public void verifyButtonResetsAfterResetAppState() {
+        click(By.id("add-to-cart-sauce-labs-backpack"));
+        menuPage.openMenu();
+        menuPage.clickResetAppState();
+
+        String currentButtonText = driver.findElement(By.xpath("(//button[contains(@class,'btn_inventory')])[1]")).getText();
+        Assert.assertEquals(currentButtonText, "Add to cart", "Bug: Product button remained 'Remove' instead of resetting to 'Add to cart'");
+    }
+
+    @Test(priority = 8)
+    public void verifyAboutLinkWithProblemUser() {
+        driver.get("https://www.saucedemo.com/");
+        driver.findElement(By.id("user-name")).sendKeys("problem_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+
+        menuPage.openMenu();
+        click(By.id("about_sidebar_link"));
+
+        Assert.assertEquals(driver.getCurrentUrl(), "https://saucelabs.com/", "Bug: About link redirected problem_user to a 404 Error page instead of Sauce Labs homepage");
+    }
+}    
