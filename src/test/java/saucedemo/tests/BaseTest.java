@@ -10,11 +10,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-import saucedemo.pages.LogInPage;
-import saucedemo.pages.InventoryPage;
-import saucedemo.pages.Menu;
-import saucedemo.pages.CheckoutPage;
-
+import saucedemo.pages.*;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -30,6 +26,7 @@ public class BaseTest {
 
     protected Menu menuPage;
     protected InventoryPage inventoryPage;
+    protected CartPage cartPage;
 
     @BeforeMethod
     public void setUp() {
@@ -50,6 +47,8 @@ public class BaseTest {
         loginPage = new LogInPage(driver);
         menuPage = new Menu(driver);
         inventoryPage = new InventoryPage(driver);
+        checkoutPage = new CheckoutPage(driver);
+        cartPage = new CartPage(driver);
         checkoutPage = new CheckoutPage(driver);
 
     }
