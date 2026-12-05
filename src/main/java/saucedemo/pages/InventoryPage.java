@@ -139,4 +139,31 @@ public class InventoryPage {
         // Checks if an <a> tag for Privacy Policy exists inside the footer
         return !driver.findElements(By.linkText("Privacy Policy")).isEmpty();
     }
+    private By productImages = By.cssSelector(".inventory_item_img img");
+
+    public boolean areAllProductImagesUnique() {
+        List<WebElement> images = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(productImages));
+        java.util.Set<String> uniqueImageUrls = new java.util.HashSet<>();
+        for (WebElement img : images) {
+            uniqueImageUrls.add(img.getAttribute("src"));
+        }
+        return uniqueImageUrls.size() == images.size();
+    }
+
+    public void addProductBySlug(String productSlug) {
+        By addBtn = By.id("add-to-cart-" + productSlug);
+        wait.until(ExpectedConditions.elementToBeClickable(addBtn)).click();
+    }
+
+    public void removeProductBySlug(String productSlug) {
+        By removeBtn = By.id("remove-" + productSlug);
+        wait.until(ExpectedConditions.elementToBeClickable(removeBtn)).click();
+    }
+
+    public int getCartBadgeCount() {
+        if (driver.findElements(cartBadge).isEmpty()) {
+            return 0;
+        }
+        return Integer.parseInt(wait.until(ExpectedConditions.visibilityOfElementLocated(cartBadge)).getText());
+    }
 }

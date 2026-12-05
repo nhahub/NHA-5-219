@@ -41,4 +41,8 @@ public class LogInTest extends BaseTest {
         String expectedError = "Epic sadface: Password is required";
         Assert.assertEquals(loginPage.getErrorMessage(), expectedError);
     }
+    @Test(priority = 6)
+    public void Performane_Glitch() {
+        loginPage.login("performance_glitch_user", "secret_sauce");
+    }
 }
