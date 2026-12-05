@@ -58,6 +58,10 @@ public class BaseTest {
         loginPage.login("standard_user", "secret_sauce");
         waitForUrl("https://www.saucedemo.com/inventory.html");
     }
+    protected void loginAsProblemUser() {
+        loginPage.login("problem_user", "secret_sauce");
+        waitForUrl("https://www.saucedemo.com/inventory.html");
+    }
 
     @AfterMethod
     public void tearDown() throws InterruptedException {

@@ -91,4 +91,65 @@ public class InventoryTest extends BaseTest {
         inventoryPage.clickPrivacyPolicyText();
         Assert.assertNotEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/inventory.html", "Should navigate to Privacy Policy page");
     }
+    // --- Defect Automation Tests (Logged in as problem_user) ---
+
+    @Test(priority = 9)
+    public void verifyUniqueProductImagesForProblemUser() {
+        // Switch session to problem_user (Def-INV-Images-01)
+        driver.get("https://www.saucedemo.com/");
+        loginAsProblemUser();
+
+        Assert.assertTrue(
+                inventoryPage.areAllProductImagesUnique(),
+                "BUG [Def-INV-Images-01]: All 6 products display the identical placeholder image instead of unique product images!"
+        );
+    }
+
+    @Test(priority = 10)
+    public void verifyAddAndRemoveButtonsForProblemUser() {
+        driver.get("https://www.saucedemo.com/");
+        loginAsProblemUser();
+
+        inventoryPage.addProductBySlug("sauce-labs-bolt-t-shirt");
+        inventoryPage.addProductBySlug("sauce-labs-fleece-jacket");
+        inventoryPage.addProductBySlug("test.allthethings()-t-shirt-(red)");
+
+        Assert.assertEquals(
+                inventoryPage.getCartBadgeCount(),
+                3,
+                "BUG [Def-INV-Cart-02]: Bolt T-Shirt, Fleece Jacket, and Red T-Shirt could not be added to cart!"
+        );
+
+        inventoryPage.addProductBySlug("sauce-labs-backpack");
+        inventoryPage.addProductBySlug("sauce-labs-bike-light");
+        inventoryPage.addProductBySlug("sauce-labs-onesie");
+
+        inventoryPage.removeProductBySlug("sauce-labs-backpack");
+        inventoryPage.removeProductBySlug("sauce-labs-bike-light");
+        inventoryPage.removeProductBySlug("sauce-labs-onesie");
+
+        Assert.assertEquals(
+                inventoryPage.getCartBadgeCount(),
+                3,
+                "BUG [Def-INV-Cart-02]: Backpack, Bike Light, and Onesie stayed stuck in the cart after clicking Remove!"
+        );
+    }
+
+    @Test(priority = 11)
+    public void verifyProductSortDropdownForProblemUser() {
+        driver.get("https://www.saucedemo.com/");
+        loginAsProblemUser();
+
+        inventoryPage.selectFilterOption("Name (Z to A)");
+        Assert.assertTrue(
+                inventoryPage.verifyProductsSortedByNameZtoA(),
+                "BUG [Def-INV-Sort-03]: Selecting 'Name (Z to A)' did not reorder products for problem_user!"
+        );
+
+        inventoryPage.selectFilterOption("Price (low to high)");
+        Assert.assertTrue(
+                inventoryPage.verifyProductsSortedByPriceLowToHigh(),
+                "BUG [Def-INV-Sort-03]: Selecting 'Price (low to high)' did not reorder products for problem_user!"
+        );
+    }
 }
