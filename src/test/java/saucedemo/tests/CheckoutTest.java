@@ -4,10 +4,12 @@ import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import saucedemo.pages.CartPage;
 import saucedemo.pages.CheckoutPage;
 
-public class CheckoutTest extends BaseTest{
+public class CheckoutTest extends BaseTest {
 
+    private CartPage cartPage;
     private CheckoutPage checkoutPage;
 
     private void pause(long millis) {
@@ -19,26 +21,29 @@ public class CheckoutTest extends BaseTest{
     }
 
     @BeforeMethod
-    public void setUpCheckoutFlow(){
+    public void setUpCheckoutFlow() {
         loginAsStandardUser();
+        cartPage = new CartPage(driver);
         checkoutPage = new CheckoutPage(driver);
         pause(800);
 
-        // 1. إضافة المنتج إلى السلة
+
         click(By.id("add-to-cart-sauce-labs-backpack"));
-        Assert.assertEquals(waitForVisible(By.className("shopping_cart_badge")).getText(), "1",
+        Assert.assertEquals(cartPage.getCartBadgeText(), "1",
                 "Cart badge should show 1 after adding an item");
         pause(800);
 
-        // 2. فتح صفحة السلة والتحقق من المنتج
+
         click(By.className("shopping_cart_link"));
         waitForUrl("https://www.saucedemo.com/cart.html");
-        Assert.assertTrue(waitForVisible(By.className("inventory_item_name")).getText().contains("Sauce Labs Backpack"),
+        Assert.assertEquals(cartPage.getCartItemsCount(), 1,
+                "Cart should contain 1 item before starting checkout");
+        Assert.assertTrue(cartPage.getItemNames().contains("Sauce Labs Backpack"),
                 "Added product should appear in the cart");
         pause(1000);
 
-        // 3. الانتقال إلى صفحة الـ Checkout
-        click(By.id("checkout"));
+
+        cartPage.clickCheckout();
         waitForUrl("https://www.saucedemo.com/checkout-step-one.html");
         pause(800);
     }
@@ -61,7 +66,7 @@ public class CheckoutTest extends BaseTest{
 
         Assert.assertEquals(checkoutPage.getCompleteHeader(), "Thank you for your order!",
                 "Confirmation header should match expected order completion text");
-        Assert.assertTrue(waitForInvisible(By.className("shopping_cart_badge")),
+        Assert.assertTrue(cartPage.isCartBadgeAbsent(),
                 "Cart badge should be cleared after completing checkout");
         pause(1200);
     }
@@ -76,6 +81,44 @@ public class CheckoutTest extends BaseTest{
                 "Should show required postal code error when postal code is empty");
         Assert.assertTrue(driver.getCurrentUrl().contains("checkout-step-one.html"),
                 "User should remain on step one when validation fails");
+        pause(1000);
+    }
+    @Test(priority = 3)
+    public void verifyPostalCodeRejectsLettersAndSpecialCharacters() {
+        checkoutPage.enterShippingInformation("Omar", "Sherif", "ABC@#$");
+        pause(800);
+        checkoutPage.clickContinue();
+
+
+        Assert.assertTrue(driver.getCurrentUrl().contains("checkout-step-one.html"),
+                "Bug: Postal Code accepted non-numeric characters ('ABC@#$') and proceeded to step two");
+        Assert.assertTrue(checkoutPage.getErrorMessage().toLowerCase().contains("postal code"),
+                "Expected a validation error message for non-numeric Postal Code");
+        pause(1000);
+    }
+
+    @Test(priority = 4)
+    public void verifyCheckoutFailsWhenFirstNameIsMissing() {
+        checkoutPage.enterShippingInformation("", "Sherif", "22511");
+        pause(800);
+        checkoutPage.clickContinue();
+
+        Assert.assertEquals(checkoutPage.getErrorMessage(), "Error: First Name is required",
+                "Should show required first name error when first name is empty");
+        Assert.assertTrue(driver.getCurrentUrl().contains("checkout-step-one.html"),
+                "User should remain on step one when first name is missing");
+        pause(1000);
+    }
+
+    @Test(priority = 5)
+    public void verifyCancelOnStepOneReturnsToCart() {
+        checkoutPage.clickCancel();
+        waitForUrl("https://www.saucedemo.com/cart.html");
+
+        Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/cart.html",
+                "Clicking Cancel on step one should navigate back to Cart page");
+        Assert.assertEquals(cartPage.getCartItemsCount(), 1,
+                "Cart item should still be preserved after canceling checkout");
         pause(1000);
     }
 }
