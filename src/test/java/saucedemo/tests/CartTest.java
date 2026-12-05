@@ -6,7 +6,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import saucedemo.pages.CartPage;
 
-public class CartTest extends BaseTest{
+public class CartTest extends BaseTest {
 
     private CartPage cartPage;
 
@@ -72,5 +72,19 @@ public class CartTest extends BaseTest{
         waitForUrl("https://www.saucedemo.com/checkout-step-one.html");
         Assert.assertTrue(driver.getCurrentUrl().contains("checkout-step-one.html"),
                 "Clicking Checkout should navigate to step one");
+    }
+
+    @Test(priority = 5)
+    public void verifyCheckoutFailsWhenCartIsEmpty() {
+        click(By.className("shopping_cart_link"));
+        waitForUrl("https://www.saucedemo.com/cart.html");
+
+        Assert.assertEquals(cartPage.getCartItemsCount(), 0,
+                "Cart should be empty before clicking Checkout");
+
+        cartPage.clickCheckout();
+
+        Assert.assertEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/cart.html",
+                "Bug: System allowed proceeding to checkout with an empty cart");
     }
 }
