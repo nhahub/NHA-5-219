@@ -26,7 +26,6 @@ public class InventoryPage {
     private By itemNames = By.className("inventory_item_name");
 
 
-    // Page Info & Navigation
     public String getPageTitle() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(pageTitle)).getText();
     }
@@ -54,13 +53,11 @@ public class InventoryPage {
         return Integer.parseInt(badgeText) == expectedCount;
     }
 
-    // Filter / Sort Actions
     public void selectFilterOption(String visibleText) {
         WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(sortDropdown));
         new Select(dropdown).selectByVisibleText(visibleText);
     }
 
-    // Sorting Verifications
     public boolean verifyProductsSortedByPriceLowToHigh() {
         List<Double> actualPrices = getProductPrices();
         List<Double> expectedPrices = new ArrayList<>(actualPrices);
@@ -89,7 +86,6 @@ public class InventoryPage {
         return actualNames.equals(expectedNames);
     }
 
-    // Private Helpers
     private List<Double> getProductPrices() {
         List<WebElement> priceElements = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(itemPrices));
         List<Double> prices = new ArrayList<>();
