@@ -29,34 +29,27 @@ public class InventoryTest extends BaseTest {
 
     @Test(priority = 3)
     public void verifyAddAndRemoveFromCartFunctionality() {
-        // Add first item to the cart
         inventoryPage.addItemToCart(0);
         Assert.assertTrue(inventoryPage.verifyItemsInCart(1), "Failed to add the first item to the cart.");
 
-        // Add second item to the cart
         inventoryPage.addItemToCart(1);
         Assert.assertTrue(inventoryPage.verifyItemsInCart(2), "Failed to add the second item to the cart.");
 
-        // Remove the first item from the cart
         inventoryPage.removeItemFromCart(0);
         Assert.assertTrue(inventoryPage.verifyItemsInCart(1), "Failed to remove the first item from the cart.");
     }
 
     @Test(priority = 4)
     public void verifyProductFilters() {
-        // Apply filter: Price (low to high)
         inventoryPage.selectFilterOption("Price (low to high)");
         Assert.assertTrue(inventoryPage.verifyProductsSortedByPriceLowToHigh(), "Products are not sorted by price low to high.");
 
-        // Apply filter: Price (high to low)
         inventoryPage.selectFilterOption("Price (high to low)");
         Assert.assertTrue(inventoryPage.verifyProductsSortedByPriceHighToLow(), "Products are not sorted by price high to low.");
 
-        // Apply filter: Name (A to Z)
         inventoryPage.selectFilterOption("Name (A to Z)");
         Assert.assertTrue(inventoryPage.verifyProductsSortedByNameAtoZ(), "Products are not sorted by name A to Z.");
 
-        // Apply filter: Name (Z to A)
         inventoryPage.selectFilterOption("Name (Z to A)");
         Assert.assertTrue(inventoryPage.verifyProductsSortedByNameZtoA(), "Products are not sorted by name Z to A.");
     }
@@ -86,16 +79,13 @@ public class InventoryTest extends BaseTest {
 
     @Test(priority = 8)
     public void verifyFooterPrivacyPolicyLink() {
-        // Expects Privacy Policy to be a clickable link that navigates away from inventory.html
         Assert.assertTrue(inventoryPage.isPrivacyPolicyClickableLink(), "BUG: Privacy Policy in the footer is plain text, not a clickable link!");
         inventoryPage.clickPrivacyPolicyText();
         Assert.assertNotEquals(driver.getCurrentUrl(), "https://www.saucedemo.com/inventory.html", "Should navigate to Privacy Policy page");
     }
-    // --- Defect Automation Tests (Logged in as problem_user) ---
 
     @Test(priority = 9)
     public void verifyUniqueProductImagesForProblemUser() {
-        // Switch session to problem_user (Def-INV-Images-01)
         driver.get("https://www.saucedemo.com/");
         loginAsProblemUser();
 
