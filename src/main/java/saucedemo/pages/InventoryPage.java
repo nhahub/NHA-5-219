@@ -7,7 +7,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -26,11 +25,6 @@ public class InventoryPage {
     private By itemPrices = By.className("inventory_item_price");
     private By itemNames = By.className("inventory_item_name");
 
-    // Constructor
-    public InventoryPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-    }
 
     // Page Info & Navigation
     public String getPageTitle() {
